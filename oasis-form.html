@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedCare EMR - OASIS Assessment Form</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .navbar-brand {
+            font-weight: bold;
+        }
+        .sidebar {
+            min-height: calc(100vh - 56px);
+            background-color: #f8f9fa;
+            border-right: 2px solid #dee2e6;
+        }
+        .sidebar .nav-link {
+            color: #495057;
+            padding: 0.75rem 1rem;
+            border-radius: 0.375rem;
+            margin: 0.25rem 0;
+        }
+        .sidebar .nav-link:hover {
+            background-color: #e9ecef;
+            color: #212529;
+        }
+        .sidebar .nav-link.active {
+            background-color: #0d6efd;
+            color: white;
+        }
+        .main-content {
+            min-height: calc(100vh - 56px);
+            padding: 2rem;
+        }
+        .form-header {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        .section-card {
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+        .section-header {
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+            font-weight: bold;
+            color: #495057;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-label {
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 0.5rem;
+        }
+        .form-text {
+            font-size: 0.875rem;
+            color: #6c757d;
+        }
+        .checkbox-group, .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .checkbox-group .form-check, .radio-group .form-check {
+            margin-bottom: 0.25rem;
+        }
+        .required {
+            color: #dc3545;
+        }
+        .btn-save {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            border: none;
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        .btn-save:hover {
+            background: linear-gradient(135deg, #218838 0%, #1abc9c 100%);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="dashboard.html"><i class="fas fa-user-md me-2"></i>MedCare EMR</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle me-1"></i><span id="currentUser">Dr. Admin</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" onclick="logout()"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2 px-0">
+                <div class="sidebar p-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="dashboard.html">
+                                <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="patients.html">
+                                <i class="fas fa-users me-2"></i>Patients
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="appointments.html">
+                                <i class="fas fa-calendar-alt me-2"></i>Appointments
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="prescriptions.html">
+                                <i class="fas fa-prescription-bottle-alt me-2"></i>Prescriptions
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="lab-results.html">
+                                <i class="fas fa-flask me-2"></i>Lab Results
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="billing.html">
+                                <i class="fas fa-file-invoice-dollar me-2"></i>Billing
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="reports.html">
+                                <i class="fas fa-chart-bar me-2"></i>Reports
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <div class="nav-link text-muted"><strong>EMR Forms</strong></div>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admission-form.html">
+                                <i class="fas fa-clipboard-list me-2"></i>Admission Form
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="discharge-form.html">
+                                <i class="fas fa-file-medical me-2"></i>Discharge Form
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="prescription-form.html">
+                                <i class="fas fa-prescription me-2"></i>Prescription Form
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="lab-order-form.html">
+                                <i class="fas fa-vial me-2"></i>Lab Order Form
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="oasis-form.html">
+                                <i class="fas fa-notes-medical me-2"></i>OASIS Form
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-9 col-lg-10">
+                <div class="main-content">
+                    <!-- Form Header -->
+                    <div class="form-header">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <h2><i class="fas fa-notes-medical me-2"></i>OASIS Assessment Form</h2>
+                                <p class="mb-0">Outcome and Assessment Information Set</p>
+                            </div>
+                            <div class="col-md-4 text-end">
+                                <span class="badge bg-light text-dark fs-6">Patient: <span id="patientName">John Smith</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="oasisForm">
+                        <!-- Section A - Administrative Information -->
+                        <div class="card section-card">
+                            <div class="card-header section-header">
+                                <h4 class="mb-0">Section A - Administrative Information</h4>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label">M0018 National Provider Identifier (NPI)</label>
+                                            <input type="text" class="form-control" name="npi">
+                                            <div class="form-text">Required if the physician has signed the plan of care</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label">M0010 CMS Certification Number <span class="required">*</span></label>
+                                            <input type="number" class="form-control" name="cms_certification" required>
+                                            <div class="form-text">6-digit CMS-issued number for the HHA</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label class="form-label">M0014 Branch State</label>
+                                            <input type="text" class="form-control" name="branch_state" maxlength="2">
+                                            <div class="form-text">Two-letter abbreviation (e.g., FL)</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label">M0016 Branch ID Number</label>
+                                        <input type="text" class="form-control" name="branch_id">
+                                        <div class="form-text">Optional; may be 'N' if not assigned</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label">M0020 Patient ID Number <span class="required">*</span></label>
+                                            <input type="text" class="form-control" name="patient_id" required>
+                                            <div class="form-text">Unique identifier assigned by the HHA</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label class="form-label">M0030 Start of Care Date</label>
+                                            <input type="date" class="form-control" name="start_of_care">
+                                            <div class="form-text">Date home health services began</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label class="form-label">Certification Period - From</label>
+                                            <input type="date" class="form-control" name="cert_period_from">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label class="form-label">Certification Period - To</label>
+                                            <input type="date" class="form-control" name="cert_period_to">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <div class="form-group">
+                                            <label class="form-label">M0040 Patient Name <span class="required">*</span></label>
+                                            <input type="text" class="form-control" name="patient_name" required>
+                                            <div class="form-text">Include First, MI, Last, and Suffix if applicable</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label class="form-label">M0066 Birth Date</label>
+                                            <input type="date" class="form-control" name="birth_date">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label class="form-label">M0050 Patient State of Residence</label>
+                                            <input type="text" class="form-control" name="patient_state" maxlength="2">
+                                            <div class="form-text">Two-letter state abbreviation</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label class="form-label">M0060 Patient ZIP Code</label>
+                                            <input type="text" class="form-control" name="patient_zip" maxlength="5">
+                                            <div class="form-text">5-digit ZIP Code</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label">M0069 Gender</label>
+                                            <div class="radio-group">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="gender" value="1" id="gender1">
+                                                    <label class="form-check-label" for="gender1">1 - Male</label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="gender" value="2" id="gender2">
+                                                    <label class="form-check-label" for="gender2">2 - Female</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label">M0064 Patient's Social Security Number</label>
+                                            <input type="text" class="form-control" name="ssn">
+                                            <div class="form-text">Use 'UK' if unknown or unavailable</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label">M0063 Medicare Number, including Suffix</label>
+                                            <input type="text" class="form-control" name="medicare_number">
+                                            <div class="form-text">Mark 'NA' if not applicable</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">A1005 Ethnicity</label>
+                                    <div class="checkbox-group">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="ethnicity" value="A" id="ethnicity_a">
+                                            <label class="form-check-label" for="ethnicity_a">A - No, not of Hispanic, Latino/a, or Spanish origin</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="ethnicity" value="B" id="ethnicity_b">
+                                            <label class="form-check-label" for="ethnicity_b">B - Yes, Mexican, Mexican American, Chicano/a</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="ethnicity" value="C" id="ethnicity_c">
+                                            <label class="form-check-label" for="ethnicity_c">C - Yes, Puerto Rican</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="ethnicity" value="D" id="ethnicity_d">
+                                            <label class="form-check-label" for="ethnicity_d">D - Yes, Cuban</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="ethnicity" value="E" id="ethnicity_e">
+                                            <label class="form-check-label" for="ethnicity_e">E - Yes, Other Hispanic, Latino, or Spanish origin</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">M0150 Current Payment Sources for Home Care</label>
+                                    <div class="checkbox-group">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="payment_sources" value="0" id="payment_0">
+                                            <label class="form-check-label" for="payment_0">0 - None; no charge for current services</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="payment_sources" value="1" id="payment_1">
+                                            <label class="form-check-label" for="payment_1">1 - Medicare (traditional fee-for-service)</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="payment_sources" value="2" id="payment_2">
+                                            <label class="form-check-label" for="payment_2">2 - Medicare (Advantage plan)</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="payment_sources" value="3" id="payment_3">
+                                            <label class="form-check-label" for="payment_3">3 - Medicaid (traditional)</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="payment_sources" value="8" id="payment_8">
+                                            <label class="form-check-label" for="payment_8">8 - Private Insurance</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="payment_sources" value="10" id="payment_10">
+                                            <label class="form-check-label" for="payment_10">10 - Self-pay</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section B - Hearing, Speech, and Vision -->
+                        <div class="card section-card">
+                            <div class="card-header section-header">
+                                <h4 class="mb-0">Section B - Hearing, Speech, and Vision</h4>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label">B0200 Hearing</label>
+                                            <div class="radio-group">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="hearing" value="0" id="hearing_0">
+                                                    <label class="form-check-label" for="hearing_0">0 - Adequate – no difficulty in normal conversation, social interaction, listening to TV</label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="hearing" value="1" id="hearing_1">
+                                                    <label class="form-check-label" for="hearing_1">1 - Minimal Difficulty – in some environments</label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="hearing" value="2" id="hearing_2">
+                                                    <label class="form-check-label" for="hearing_2">2 - Moderate Difficulty – speaker must increase volume</label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="hearing" value="3" id="hearing_3">
+                                                    <label class="form-check-label" for="hearing_3">3 - Highly Impaired – absence of useful hearing</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label">B1000 Vision</label>
+                                            <div class="radio-group">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="vision" value="0" id="vision_0">
+                                                    <label class="form-check-label" for="vision_0">0 - Adequate – sees fine detail</label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="vision" value="1" id="vision_1">
+                                                    <label class="form-check-label" for="vision_1">1 - Impaired – sees large print only</label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="vision" value="2" id="vision_2">
+                                                    <label class="form-check-label" for="vision_2">2 - Moderately impaired – limited vision</label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="vision" value="3" id="vision_3">
+                                                    <label class="form-check-label" for="vision_3">3 - Highly impaired – objects in question</label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="vision" value="4" id="vision_4">
+                                                    <label class="form-check-label" for="vision_4">4 - Severely impaired – sees only light/colors</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label">Hearing Condition</label>
+                                            <div class="checkbox-group">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" name="hearing_condition" value="no_problems" id="hearing_no_problems">
+                                                    <label class="form-check-label" for="hearing_no_problems">No Problems Identified</label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" name="hearing_condition" value="hard_left" id="hearing_hard_left">
+                                                    <label class="form-check-label" for="hearing_hard_left">Hard of Hearing - Left</label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" name="hearing_condition" value="hard_right" id="hearing_hard_right">
+                                                    <label class="form-check-label" for="hearing_hard_right">Hard of Hearing - Right</label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" name="hearing_condition" value="aid_left" id="hearing_aid_left">
+                                                    <label class="form-check-label" for="hearing_aid_left">Hearing Aid - Left</label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" name="hearing_condition" value="aid_right" id="hearing_aid_right">
+                                                    <label class="form-check-label" for="hearing_aid_right">Hearing Aid - Right</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label">Vision Conditions</label>
+                                            <div class="checkbox-group">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" name="vision_conditions" value="perrla" id="vision_perrla">
+                                                    <label class="form-check-label" for="vision_perrla">Pupils PERRLA</label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" name="vision_conditions" value="glasses" id="vision_glasses">
+                                                    <label class="form-check-label" for="vision_glasses">Glasses</label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" name="vision_conditions" value="blurred" id="vision_blurred">
+                                                    <label class="form-check-label" for="vision_blurred">Blurred vision</label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" name="vision_conditions" value="glaucoma" id="vision_glaucoma">
+                                                    <label class="form-check-label" for="vision_glaucoma">Glaucoma</label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" name="vision_conditions" value="cataracts" id="vision_cataracts">
+                                                    <label class="form-check-label" for="vision_cataracts">Cataracts</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label">B1300 Health Literacy</label>
+                                            <div class="form-text mb-2">How often does patient need help reading or understanding health materials?</div>
+                                            <div class="radio-group">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="health_literacy" value="0" id="literacy_0">
+                                                    <label class="form-check-label" for="literacy_0">0 - Never</label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="health_literacy" value="1" id="literacy_1">
+                                                    <label class="form-check-label" for="literacy_1">1 - Rarely</label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="health_literacy" value="2" id="literacy_2">
+                                                    <label class="form-check-label" for="literacy_2">2 - Sometimes</label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="health_literacy" value="3" id="literacy_3">
+                                                    <label class="form-check-label" for="literacy_3">3 - Often</label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="health_literacy" value="4" id="literacy_4">
+                                                    <label class="form-check-label" for="literacy_4">4 - Always</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label">Oral Mucosa Appearance</label>
+                                            <select class="form-select" name="oral_mucosa">
+                                                <option value="">Select appearance...</option>
+                                                <option value="0">0 - Pink and moist (normal)</option>
+                                                <option value="1">1 - Pale</option>
+                                                <option value="2">2 - Red/inflamed</option>
+                                                <option value="3">3 - Dry</option>
+                                                <option value="4">4 - Ulcerated/lesions present</option>
+                                                <option value="5">5 - Cyanotic</option>
+                                                <option value="UK">UK - Unable to assess</option>
+                                            </select>
+                                            <div class="form-text">Assessment of oral mucosa condition and appearance</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label class="form-label">Comments</label>
+                                            <textarea class="form-control" name="comments" rows="3"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label">Interventions</label>
+                                            <textarea class="form-control" name="interventions" rows="3"></textarea>
+                                            <div class="form-text">Document planned or provided interventions</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label">Goals</label>
+                                            <textarea class="form-control" name="goals" rows="3"></textarea>
+                                            <div class="form-text">Patient-specific communication or comprehension goals</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div class="text-center">
+                            <button type="button" class="btn btn-secondary me-3" onclick="window.history.back()">
+                                <i class="fas fa-arrow-left me-1"></i>Back
+                            </button>
+                            <button type="submit" class="btn btn-save">
+                                <i class="fas fa-save me-1"></i>Save OASIS Assessment
+                            </button>
+                            <button type="button" class="btn btn-outline-primary ms-3">
+                                <i class="fas fa-print me-1"></i>Print Form
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Login check removed for testing
+
+        // Set current user
+        const currentUser = localStorage.getItem('currentUser') || 'Dr. Admin';
+        document.getElementById('currentUser').textContent = currentUser;
+
+        // Load patient data
+        function loadPatientData() {
+            const selectedPatientId = localStorage.getItem('selectedPatientId') || 'P001';
+            const patients = [
+                {
+                    id: 'P001',
+                    firstName: 'John',
+                    lastName: 'Smith',
+                    fullName: 'John Smith'
+                }
+            ];
+            
+            const patient = patients.find(p => p.id === selectedPatientId) || patients[0];
+            document.getElementById('patientName').textContent = patient.fullName;
+            
+            // Pre-populate patient name field
+            document.querySelector('input[name="patient_name"]').value = patient.fullName;
+            document.querySelector('input[name="patient_id"]').value = patient.id;
+        }
+
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+
+        // Form submission
+        document.getElementById('oasisForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collect form data
+            const formData = new FormData(this);
+            const oasisData = {};
+            
+            for (let [key, value] of formData.entries()) {
+                if (oasisData[key]) {
+                    if (Array.isArray(oasisData[key])) {
+                        oasisData[key].push(value);
+                    } else {
+                        oasisData[key] = [oasisData[key], value];
+                    }
+                } else {
+                    oasisData[key] = value;
+                }
+            }
+            
+            // Save to localStorage (in a real app, this would be sent to a server)
+            const savedAssessments = JSON.parse(localStorage.getItem('oasisAssessments') || '[]');
+            oasisData.id = Date.now().toString();
+            oasisData.createdDate = new Date().toISOString();
+            oasisData.patientId = localStorage.getItem('selectedPatientId') || 'P001';
+            savedAssessments.push(oasisData);
+            localStorage.setItem('oasisAssessments', JSON.stringify(savedAssessments));
+            
+            alert('OASIS Assessment saved successfully!');
+            
+            // Redirect back to patient profile
+            window.location.href = 'patient-profile.html';
+        });
+
+        // Load patient data on page load
+        loadPatientData();
+    </script>
+</body>
+</html>

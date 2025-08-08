@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedCare EMR - Prescription Form</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .navbar-brand {
+            font-weight: bold;
+        }
+        .sidebar {
+            min-height: calc(100vh - 56px);
+            background-color: #f8f9fa;
+            border-right: 2px solid #dee2e6;
+        }
+        .sidebar .nav-link {
+            color: #495057;
+            padding: 0.75rem 1rem;
+            border-radius: 0.375rem;
+            margin: 0.25rem 0;
+        }
+        .sidebar .nav-link:hover {
+            background-color: #e9ecef;
+            color: #212529;
+        }
+        .sidebar .nav-link.active {
+            background-color: #0d6efd;
+            color: white;
+        }
+        .main-content {
+            min-height: calc(100vh - 56px);
+            padding: 2rem;
+        }
+        .form-section {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+        .section-header {
+            background: #f8f9fa;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #dee2e6;
+            margin: 0;
+        }
+        .section-body {
+            padding: 1.5rem;
+        }
+        .required {
+            color: #dc3545;
+        }
+        .medication-item {
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: #f8f9fa;
+        }
+        .add-medication-btn {
+            border: 2px dashed #6c757d;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            background: #f8f9fa;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .add-medication-btn:hover {
+            border-color: #0d6efd;
+            background: #e7f3ff;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="dashboard.html"><i class="fas fa-user-md me-2"></i>MedCare EMR</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle me-1"></i><span id="currentUser">Dr. Admin</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" onclick="logout()"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2 px-0">
+                <div class="sidebar p-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="dashboard.html">
+                                <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="patients.html">
+                                <i class="fas fa-users me-2"></i>Patients
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="appointments.html">
+                                <i class="fas fa-calendar-alt me-2"></i>Appointments
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="prescriptions.html">
+                                <i class="fas fa-prescription-bottle-alt me-2"></i>Prescriptions
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="lab-results.html">
+                                <i class="fas fa-flask me-2"></i>Lab Results
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="billing.html">
+                                <i class="fas fa-file-invoice-dollar me-2"></i>Billing
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="reports.html">
+                                <i class="fas fa-chart-bar me-2"></i>Reports
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <div class="nav-link text-muted"><strong>EMR Forms</strong></div>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admission-form.html">
+                                <i class="fas fa-clipboard-list me-2"></i>Admission Form
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="discharge-form.html">
+                                <i class="fas fa-file-medical me-2"></i>Discharge Form
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="prescription-form.html">
+                                <i class="fas fa-prescription me-2"></i>Prescription Form
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="lab-order-form.html">
+                                <i class="fas fa-vial me-2"></i>Lab Order Form
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-9 col-lg-10">
+                <div class="main-content">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2><i class="fas fa-prescription me-2"></i>Electronic Prescription</h2>
+                        <div>
+                            <button type="button" class="btn btn-outline-secondary me-2">
+                                <i class="fas fa-save me-1"></i>Save Draft
+                            </button>
+                            <button type="button" class="btn btn-outline-primary me-2">
+                                <i class="fas fa-print me-1"></i>Print
+                            </button>
+                        </div>
+                    </div>
+
+                    <form id="prescriptionForm">
+                        <!-- Patient Information -->
+                        <div class="form-section">
+                            <h4 class="section-header">
+                                <i class="fas fa-user me-2"></i>Patient Information
+                            </h4>
+                            <div class="section-body">
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Patient ID <span class="required">*</span></label>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control" id="patientId" required>
+                                            <button class="btn btn-outline-secondary" type="button" onclick="searchPatient()">
+                                                <i class="fas fa-search"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Patient Name <span class="required">*</span></label>
+                                        <input type="text" class="form-control" id="patientName" required readonly>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Date of Birth</label>
+                                        <input type="date" class="form-control" id="patientDob" readonly>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Known Allergies</label>
+                                        <textarea class="form-control" id="patientAllergies" rows="2" readonly placeholder="Patient allergy information will appear here"></textarea>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Current Medications</label>
+                                        <textarea class="form-control" id="currentMedications" rows="2" readonly placeholder="Current medications will appear here"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Prescription Details -->
+                        <div class="form-section">
+                            <h4 class="section-header">
+                                <i class="fas fa-pills me-2"></i>Prescription Details
+                            </h4>
+                            <div class="section-body">
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Prescribing Physician <span class="required">*</span></label>
+                                        <input type="text" class="form-control" id="prescribingPhysician" value="Dr. Admin" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Date Prescribed <span class="required">*</span></label>
+                                        <input type="date" class="form-control" id="datePrescribed" required>
+                                    </div>
+                                </div>
+
+                                <!-- Medications List -->
+                                <div id="medicationsList">
+                                    <!-- Medications will be added dynamically -->
+                                </div>
+
+                                <!-- Add Medication Button -->
+                                <div class="add-medication-btn" onclick="addMedication()">
+                                    <i class="fas fa-plus-circle fa-2x text-primary mb-2"></i>
+                                    <h5 class="text-primary mb-0">Add Medication</h5>
+                                    <small class="text-muted">Click to add a new medication to this prescription</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Clinical Information -->
+                        <div class="form-section">
+                            <h4 class="section-header">
+                                <i class="fas fa-notes-medical me-2"></i>Clinical Information
+                            </h4>
+                            <div class="section-body">
+                                <div class="mb-3">
+                                    <label class="form-label">Diagnosis/Indication <span class="required">*</span></label>
+                                    <textarea class="form-control" id="diagnosis" rows="3" required placeholder="Primary diagnosis or indication for prescription"></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Clinical Notes</label>
+                                    <textarea class="form-control" id="clinicalNotes" rows="3" placeholder="Additional clinical notes or instructions"></textarea>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Follow-up Required</label>
+                                        <select class="form-select" id="followupRequired">
+                                            <option value="">Select option</option>
+                                            <option value="yes">Yes</option>
+                                            <option value="no">No</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Follow-up Date</label>
+                                        <input type="date" class="form-control" id="followupDate">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pharmacy Information -->
+                        <div class="form-section">
+                            <h4 class="section-header">
+                                <i class="fas fa-store me-2"></i>Pharmacy Information
+                            </h4>
+                            <div class="section-body">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Preferred Pharmacy</label>
+                                        <select class="form-select" id="preferredPharmacy">
+                                            <option value="">Select Pharmacy</option>
+                                            <option value="cvs-main">CVS Pharmacy - Main Street</option>
+                                            <option value="walgreens-oak">Walgreens - Oak Avenue</option>
+                                            <option value="rite-aid-elm">Rite Aid - Elm Street</option>
+                                            <option value="hospital-pharmacy">Hospital Pharmacy</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Delivery Method</label>
+                                        <select class="form-select" id="deliveryMethod">
+                                            <option value="pickup">Pickup</option>
+                                            <option value="delivery">Home Delivery</option>
+                                            <option value="mail">Mail Order</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Special Instructions for Pharmacy</label>
+                                    <textarea class="form-control" id="pharmacyInstructions" rows="2" placeholder="Any special instructions for the pharmacy"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div class="d-flex justify-content-end gap-2">
+                            <button type="button" class="btn btn-outline-secondary">
+                                <i class="fas fa-times me-1"></i>Cancel
+                            </button>
+                            <button type="button" class="btn btn-outline-primary">
+                                <i class="fas fa-save me-1"></i>Save Draft
+                            </button>
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-paper-plane me-1"></i>Send to Pharmacy
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Check if user is logged in
+        if (!localStorage.getItem('isLoggedIn')) {
+            window.location.href = 'index.html';
+        }
+
+        // Set current user
+        const currentUser = localStorage.getItem('currentUser') || 'Dr. Admin';
+        document.getElementById('currentUser').textContent = currentUser;
+
+        // Set default date
+        document.getElementById('datePrescribed').value = new Date().toISOString().split('T')[0];
+
+        let medicationCount = 0;
+
+        function addMedication() {
+            medicationCount++;
+            const medicationHtml = `
+                <div class="medication-item" id="medication-${medicationCount}">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h6 class="mb-0">Medication ${medicationCount}</h6>
+                        <button type="button" class="btn btn-sm btn-outline-danger" onclick="removeMedication(${medicationCount})">
+                            <i class="fas fa-trash"></i> Remove
+                        </button>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Medication Name <span class="required">*</span></label>
+                            <input type="text" class="form-control" name="medicationName${medicationCount}" required placeholder="e.g., Metformin">
+                        </div>
+                        <div class="col-md-2 mb-3">
+                            <label class="form-label">Strength <span class="required">*</span></label>
+                            <input type="text" class="form-control" name="strength${medicationCount}" required placeholder="e.g., 500mg">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Form <span class="required">*</span></label>
+                            <select class="form-select" name="form${medicationCount}" required>
+                                <option value="">Select Form</option>
+                                <option value="tablet">Tablet</option>
+                                <option value="capsule">Capsule</option>
+                                <option value="liquid">Liquid</option>
+                                <option value="injection">Injection</option>
+                                <option value="cream">Cream</option>
+                                <option value="ointment">Ointment</option>
+                                <option value="inhaler">Inhaler</option>
+                                <option value="drops">Drops</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Quantity <span class="required">*</span></label>
+                            <input type="number" class="form-control" name="quantity${medicationCount}" required placeholder="30">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Dosage Instructions <span class="required">*</span></label>
+                            <textarea class="form-control" name="dosageInstructions${medicationCount}" rows="2" required placeholder="Take 1 tablet twice daily with meals"></textarea>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Refills</label>
+                            <select class="form-select" name="refills${medicationCount}">
+                                <option value="0">0 (No refills)</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Days Supply</label>
+                            <input type="number" class="form-control" name="daysSupply${medicationCount}" placeholder="30">
+                        </div>
+                        <div class="col-12 mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="genericSubstitution${medicationCount}" checked>
+                                <label class="form-check-label">
+                                    Allow generic substitution
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('medicationsList').insertAdjacentHTML('beforeend', medicationHtml);
+        }
+
+        function removeMedication(id) {
+            document.getElementById(`medication-${id}`).remove();
+        }
+
+        function searchPatient() {
+            const patientId = document.getElementById('patientId').value;
+            if (patientId === 'P001') {
+                document.getElementById('patientName').value = 'John Smith';
+                document.getElementById('patientDob').value = '1985-03-15';
+                document.getElementById('patientAllergies').value = 'Penicillin, Shellfish';
+                document.getElementById('currentMedications').value = 'Metformin 500mg BID, Lisinopril 10mg daily';
+            } else {
+                alert('Patient not found. Please check the Patient ID.');
+            }
+        }
+
+        // Form submission
+        document.getElementById('prescriptionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (medicationCount === 0) {
+                alert('Please add at least one medication to the prescription.');
+                return;
+            }
+            
+            const formData = new FormData(this);
+            const prescriptionData = Object.fromEntries(formData);
+            
+            console.log('Prescription Form Data:', prescriptionData);
+            
+            alert('Prescription submitted successfully! (In a real system, this would be sent to the pharmacy)');
+        });
+
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+
+        // Add first medication by default
+        addMedication();
+    </script>
+</body>
+</html>

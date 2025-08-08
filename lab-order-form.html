@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedCare EMR - Laboratory Order Form</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .navbar-brand {
+            font-weight: bold;
+        }
+        .sidebar {
+            min-height: calc(100vh - 56px);
+            background-color: #f8f9fa;
+            border-right: 2px solid #dee2e6;
+        }
+        .sidebar .nav-link {
+            color: #495057;
+            padding: 0.75rem 1rem;
+            border-radius: 0.375rem;
+            margin: 0.25rem 0;
+        }
+        .sidebar .nav-link:hover {
+            background-color: #e9ecef;
+            color: #212529;
+        }
+        .sidebar .nav-link.active {
+            background-color: #0d6efd;
+            color: white;
+        }
+        .main-content {
+            min-height: calc(100vh - 56px);
+            padding: 2rem;
+        }
+        .form-section {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+        .section-header {
+            background: #f8f9fa;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #dee2e6;
+            margin: 0;
+        }
+        .section-body {
+            padding: 1.5rem;
+        }
+        .required {
+            color: #dc3545;
+        }
+        .test-category {
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+        .test-category-header {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-bottom: 1px solid #dee2e6;
+            cursor: pointer;
+        }
+        .test-category-body {
+            padding: 1rem;
+        }
+        .test-item {
+            margin-bottom: 0.5rem;
+        }
+        .urgent-priority {
+            border-left: 4px solid #dc3545;
+            background-color: #fff5f5;
+        }
+        .stat-priority {
+            border-left: 4px solid #fd7e14;
+            background-color: #fff8f1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="dashboard.html"><i class="fas fa-user-md me-2"></i>MedCare EMR</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle me-1"></i><span id="currentUser">Dr. Admin</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" onclick="logout()"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2 px-0">
+                <div class="sidebar p-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="dashboard.html">
+                                <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="patients.html">
+                                <i class="fas fa-users me-2"></i>Patients
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="appointments.html">
+                                <i class="fas fa-calendar-alt me-2"></i>Appointments
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="prescriptions.html">
+                                <i class="fas fa-prescription-bottle-alt me-2"></i>Prescriptions
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="lab-results.html">
+                                <i class="fas fa-flask me-2"></i>Lab Results
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="billing.html">
+                                <i class="fas fa-file-invoice-dollar me-2"></i>Billing
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="reports.html">
+                                <i class="fas fa-chart-bar me-2"></i>Reports
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <div class="nav-link text-muted"><strong>EMR Forms</strong></div>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admission-form.html">
+                                <i class="fas fa-clipboard-list me-2"></i>Admission Form
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="discharge-form.html">
+                                <i class="fas fa-file-medical me-2"></i>Discharge Form
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="prescription-form.html">
+                                <i class="fas fa-prescription me-2"></i>Prescription Form
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="lab-order-form.html">
+                                <i class="fas fa-vial me-2"></i>Lab Order Form
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-9 col-lg-10">
+                <div class="main-content">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2><i class="fas fa-vial me-2"></i>Laboratory Order Form</h2>
+                        <div>
+                            <button type="button" class="btn btn-outline-secondary me-2">
+                                <i class="fas fa-save me-1"></i>Save Draft
+                            </button>
+                            <button type="button" class="btn btn-outline-primary me-2">
+                                <i class="fas fa-print me-1"></i>Print
+                            </button>
+                        </div>
+                    </div>
+
+                    <form id="labOrderForm">
+                        <!-- Patient Information -->
+                        <div class="form-section">
+                            <h4 class="section-header">
+                                <i class="fas fa-user me-2"></i>Patient Information
+                            </h4>
+                            <div class="section-body">
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Patient ID <span class="required">*</span></label>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control" id="patientId" required>
+                                            <button class="btn btn-outline-secondary" type="button" onclick="searchPatient()">
+                                                <i class="fas fa-search"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Patient Name <span class="required">*</span></label>
+                                        <input type="text" class="form-control" id="patientName" required readonly>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Date of Birth</label>
+                                        <input type="date" class="form-control" id="patientDob" readonly>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Gender</label>
+                                        <input type="text" class="form-control" id="patientGender" readonly>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Phone</label>
+                                        <input type="text" class="form-control" id="patientPhone" readonly>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Insurance</label>
+                                        <input type="text" class="form-control" id="patientInsurance" readonly>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Order Information -->
+                        <div class="form-section">
+                            <h4 class="section-header">
+                                <i class="fas fa-clipboard-list me-2"></i>Order Information
+                            </h4>
+                            <div class="section-body">
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Ordering Physician <span class="required">*</span></label>
+                                        <input type="text" class="form-control" id="orderingPhysician" value="Dr. Admin" required>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Order Date <span class="required">*</span></label>
+                                        <input type="datetime-local" class="form-control" id="orderDate" required>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Priority <span class="required">*</span></label>
+                                        <select class="form-select" id="priority" required onchange="updatePriorityStyle()">
+                                            <option value="">Select Priority</option>
+                                            <option value="routine">Routine</option>
+                                            <option value="stat">STAT (Immediate)</option>
+                                            <option value="urgent">Urgent</option>
+                                            <option value="asap">ASAP</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Clinical Indication/Diagnosis <span class="required">*</span></label>
+                                        <textarea class="form-control" id="clinicalIndication" rows="3" required placeholder="Reason for ordering these tests"></textarea>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Relevant Clinical History</label>
+                                        <textarea class="form-control" id="clinicalHistory" rows="3" placeholder="Relevant patient history that may affect interpretation"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Laboratory Tests -->
+                        <div class="form-section" id="labTestsSection">
+                            <h4 class="section-header">
+                                <i class="fas fa-flask me-2"></i>Laboratory Tests
+                            </h4>
+                            <div class="section-body">
+                                <!-- Chemistry Panel -->
+                                <div class="test-category">
+                                    <div class="test-category-header" onclick="toggleCategory('chemistry')">
+                                        <h6 class="mb-0">
+                                            <i class="fas fa-chevron-down me-2" id="chemistry-icon"></i>
+                                            Chemistry Panel
+                                        </h6>
+                                    </div>
+                                    <div class="test-category-body" id="chemistry-body">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="test-item">
+                                                    <input type="checkbox" class="form-check-input me-2" name="labTests" value="comprehensive-metabolic">
+                                                    <label class="form-check-label">Comprehensive Metabolic Panel (CMP)</label>
+                                                </div>
+                                                <div class="test-item">
+                                                    <input type="checkbox" class="form-check-input me-2" name="labTests" value="basic-metabolic">
+                                                    <label class="form-check-label">Basic Metabolic Panel (BMP)</label>
+                                                </div>
+                                                <div class="test-item">
+                                                    <input type="checkbox" class="form-check-input me-2" name="labTests" value="liver-function">
+                                                    <label class="form-check-label">Liver Function Tests (LFT)</label>
+                                                </div>
+                                                <div class="test-item">
+                                                    <input type="checkbox" class="form-check-input me-2" name="labTests" value="lipid-panel">
+                                                    <label class="form-check-label">Lipid Panel</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="test-item">
+                                                    <input type="checkbox" class="form-check-input me-2" name="labTests" value="glucose">
+                                                    <label class="form-check-label">Glucose (Fasting)</label>
+                                                </div>
+                                                <div class="test-item">
+                                                    <input type="checkbox" class="form-check-input me-2" name="labTests" value="hba1c">
+                                                    <label class="form-check-label">Hemoglobin A1c</label>
+                                                </div>
+                                                <div class="test-item">
+                                                    <input type="checkbox" class="form-check-input me-2" name="labTests" value="thyroid-function">
+                                                    <label class="form-check-label">Thyroid Function Tests (TSH, T3, T4)</label>
+                                                </div>
+                                                <div class="test-item">
+                                                    <input type="checkbox" class="form-check-input me-2" name="labTests" value="creatinine">
+                                                    <label class="form-check-label">Creatinine & BUN</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Hematology -->
+                                <div class="test-category">
+                                    <div class="test-category-header" onclick="toggleCategory('hematology')">
+                                        <h6 class="mb-0">
+                                            <i class="fas fa-chevron-down me-2" id="hematology-icon"></i>
+                                            Hematology
+                                        </h6>
+                                    </div>
+                                    <div class="test-category-body" id="hematology-body">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="test-item">
+                                                    <input type="checkbox" class="form-check-input me-2" name="labTests" value="cbc-diff">
+                                                    <label class="form-check-label">CBC with Differential</label>
+                                                </div>
+                                                <div class="test-item">
+                                                    <input type="checkbox" class="form-check-input me-2" name="labTests" value="cbc-basic">
+                                                    <label class="form-check-label">CBC (Basic)</label>
+                                                </div>
+                                                <div class="test-item">
+                                                    <input type="checkbox" class="form-check-input me-2" name="labTests" value="esr">
+                                                    <label class="form-check-label">ESR (Sed Rate)</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="test-item">
+                                                    <input type="checkbox" class="form-check-input me-2" name="labTests" value="coagulation">
+                                                    <label class="form-check-label">Coagulation Studies (PT/PTT)</label>
+                                                </div>
+                                                <div class="test-item">
+                                                    <input type="checkbox" class="form-check-input me-2" name="labTests" value="hemoglobin">
+                                                    <label class="form-check-label">Hemoglobin & Hematocrit</label>
+                                                </div>
+                                                <div class="test-item">
+                                                    <input type="checkbox" class="form-check-input me-2" name="labTests" value="crp">
+                                                    <label class="form-check-label">C-Reactive Protein (CRP)</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Microbiology -->
+                                <div class="test-category">
+                                    <div class="test-category-header" onclick="toggleCategory('microbiology')">
+                                        <h6 class="mb-0">
+                                            <i class="fas fa-chevron-down me-2" id="microbiology-icon"></i>
+                                            Microbiology
+                                        </h6>
+                                    </div>
+                                    <div class="test-category-body" id="microbiology-body">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="test-item">
+                                                    <input type="checkbox" class="form-check-input me-2" name="labTests" value="blood-culture">
+                                                    <label class="form-check-label">Blood Culture</label>
+                                                </div>
+                                                <div class="test-item">
+                                                    <input type="checkbox" class="form-check-input me-2" name="labTests" value="urine-culture">
+                                                    <label class="form-check-label">Urine Culture & Sensitivity</label>
+                                                </div>
+                                                <div class="test-item">
+                                                    <input type="checkbox" class="form-check-input me-2" name="labTests" value="throat-culture">
+                                                    <label class="form-check-label">Throat Culture</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="test-item">
+                                                    <input type="checkbox" class="form-check-input me-2" name="labTests" value="wound-culture">
+                                                    <label class="form-check-label">Wound Culture</label>
+                                                </div>
+                                                <div class="test-item">
+                                                    <input type="checkbox" class="form-check-input me-2" name="labTests" value="sputum-culture">
+                                                    <label class="form-check-label">Sputum Culture</label>
+                                                </div>
+                                                <div class="test-item">
+                                                    <input type="checkbox" class="form-check-input me-2" name="labTests" value="stool-culture">
+                                                    <label class="form-check-label">Stool Culture</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Urinalysis -->
+                                <div class="test-category">
+                                    <div class="test-category-header" onclick="toggleCategory('urinalysis')">
+                                        <h6 class="mb-0">
+                                            <i class="fas fa-chevron-down me-2" id="urinalysis-icon"></i>
+                                            Urinalysis
+                                        </h6>
+                                    </div>
+                                    <div class="test-category-body" id="urinalysis-body">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="test-item">
+                                                    <input type="checkbox" class="form-check-input me-2" name="labTests" value="urinalysis-complete">
+                                                    <label class="form-check-label">Complete Urinalysis</label>
+                                                </div>
+                                                <div class="test-item">
+                                                    <input type="checkbox" class="form-check-input me-2" name="labTests" value="urinalysis-microscopic">
+                                                    <label class="form-check-label">Urinalysis with Microscopy</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="test-item">
+                                                    <input type="checkbox" class="form-check-input me-2" name="labTests" value="protein-24hr">
+                                                    <label class="form-check-label">24-Hour Urine Protein</label>
+                                                </div>
+                                                <div class="test-item">
+                                                    <input type="checkbox" class="form-check-input me-2" name="labTests" value="creatinine-clearance">
+                                                    <label class="form-check-label">Creatinine Clearance</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Custom Tests -->
+                                <div class="mt-3">
+                                    <label class="form-label">Additional/Custom Tests</label>
+                                    <textarea class="form-control" id="customTests" rows="3" placeholder="Specify any additional tests not listed above"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Collection Information -->
+                        <div class="form-section">
+                            <h4 class="section-header">
+                                <i class="fas fa-syringe me-2"></i>Collection Information
+                            </h4>
+                            <div class="section-body">
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Collection Date/Time</label>
+                                        <input type="datetime-local" class="form-control" id="collectionDateTime">
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Fasting Required</label>
+                                        <select class="form-select" id="fastingRequired">
+                                            <option value="no">No</option>
+                                            <option value="yes">Yes (8-12 hours)</option>
+                                            <option value="special">Special Instructions</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Collection Location</label>
+                                        <select class="form-select" id="collectionLocation">
+                                            <option value="lab">Hospital Laboratory</option>
+                                            <option value="outpatient">Outpatient Lab</option>
+                                            <option value="bedside">Bedside Collection</option>
+                                            <option value="home">Home Collection</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Special Collection Instructions</label>
+                                    <textarea class="form-control" id="collectionInstructions" rows="3" placeholder="Any special instructions for specimen collection"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div class="d-flex justify-content-end gap-2">
+                            <button type="button" class="btn btn-outline-secondary">
+                                <i class="fas fa-times me-1"></i>Cancel
+                            </button>
+                            <button type="button" class="btn btn-outline-primary">
+                                <i class="fas fa-save me-1"></i>Save Draft
+                            </button>
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-paper-plane me-1"></i>Submit Lab Order
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Check if user is logged in
+        if (!localStorage.getItem('isLoggedIn')) {
+            window.location.href = 'index.html';
+        }
+
+        // Set current user
+        const currentUser = localStorage.getItem('currentUser') || 'Dr. Admin';
+        document.getElementById('currentUser').textContent = currentUser;
+
+        // Set default order date
+        document.getElementById('orderDate').value = new Date().toISOString().slice(0, 16);
+
+        function toggleCategory(categoryId) {
+            const body = document.getElementById(categoryId + '-body');
+            const icon = document.getElementById(categoryId + '-icon');
+            
+            if (body.style.display === 'none') {
+                body.style.display = 'block';
+                icon.className = 'fas fa-chevron-down me-2';
+            } else {
+                body.style.display = 'none';
+                icon.className = 'fas fa-chevron-right me-2';
+            }
+        }
+
+        function updatePriorityStyle() {
+            const priority = document.getElementById('priority').value;
+            const section = document.getElementById('labTestsSection');
+            
+            section.classList.remove('urgent-priority', 'stat-priority');
+            
+            if (priority === 'urgent') {
+                section.classList.add('urgent-priority');
+            } else if (priority === 'stat') {
+                section.classList.add('stat-priority');
+            }
+        }
+
+        function searchPatient() {
+            const patientId = document.getElementById('patientId').value;
+            if (patientId === 'P001') {
+                document.getElementById('patientName').value = 'John Smith';
+                document.getElementById('patientDob').value = '1985-03-15';
+                document.getElementById('patientGender').value = 'Male';
+                document.getElementById('patientPhone').value = '(555) 123-4567';
+                document.getElementById('patientInsurance').value = 'Blue Cross Blue Shield';
+            } else {
+                alert('Patient not found. Please check the Patient ID.');
+            }
+        }
+
+        // Form submission
+        document.getElementById('labOrderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const selectedTests = Array.from(document.querySelectorAll('input[name="labTests"]:checked'))
+                                      .map(cb => cb.value);
+            
+            if (selectedTests.length === 0 && !document.getElementById('customTests').value.trim()) {
+                alert('Please select at least one laboratory test or specify custom tests.');
+                return;
+            }
+            
+            const formData = new FormData(this);
+            const labOrderData = Object.fromEntries(formData);
+            labOrderData.selectedTests = selectedTests;
+            
+            console.log('Lab Order Form Data:', labOrderData);
+            
+            alert('Laboratory order submitted successfully! (In a real system, this would be sent to the laboratory)');
+        });
+
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

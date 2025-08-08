@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedCare EMR - Discharge Form</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .navbar-brand {
+            font-weight: bold;
+        }
+        .sidebar {
+            min-height: calc(100vh - 56px);
+            background-color: #f8f9fa;
+            border-right: 2px solid #dee2e6;
+        }
+        .sidebar .nav-link {
+            color: #495057;
+            padding: 0.75rem 1rem;
+            border-radius: 0.375rem;
+            margin: 0.25rem 0;
+        }
+        .sidebar .nav-link:hover {
+            background-color: #e9ecef;
+            color: #212529;
+        }
+        .sidebar .nav-link.active {
+            background-color: #0d6efd;
+            color: white;
+        }
+        .main-content {
+            min-height: calc(100vh - 56px);
+            padding: 2rem;
+        }
+        .form-section {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+        .section-header {
+            background: #f8f9fa;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #dee2e6;
+            margin: 0;
+        }
+        .section-body {
+            padding: 1.5rem;
+        }
+        .required {
+            color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="dashboard.html"><i class="fas fa-user-md me-2"></i>MedCare EMR</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle me-1"></i><span id="currentUser">Dr. Admin</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" onclick="logout()"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2 px-0">
+                <div class="sidebar p-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="dashboard.html">
+                                <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="patients.html">
+                                <i class="fas fa-users me-2"></i>Patients
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="appointments.html">
+                                <i class="fas fa-calendar-alt me-2"></i>Appointments
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="prescriptions.html">
+                                <i class="fas fa-prescription-bottle-alt me-2"></i>Prescriptions
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="lab-results.html">
+                                <i class="fas fa-flask me-2"></i>Lab Results
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="billing.html">
+                                <i class="fas fa-file-invoice-dollar me-2"></i>Billing
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="reports.html">
+                                <i class="fas fa-chart-bar me-2"></i>Reports
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <div class="nav-link text-muted"><strong>EMR Forms</strong></div>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="admission-form.html">
+                                <i class="fas fa-clipboard-list me-2"></i>Admission Form
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="discharge-form.html">
+                                <i class="fas fa-file-medical me-2"></i>Discharge Form
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="prescription-form.html">
+                                <i class="fas fa-prescription me-2"></i>Prescription Form
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="lab-order-form.html">
+                                <i class="fas fa-vial me-2"></i>Lab Order Form
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-9 col-lg-10">
+                <div class="main-content">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2><i class="fas fa-file-medical me-2"></i>Patient Discharge Summary</h2>
+                        <div>
+                            <button type="button" class="btn btn-outline-secondary me-2">
+                                <i class="fas fa-save me-1"></i>Save Draft
+                            </button>
+                            <button type="button" class="btn btn-outline-primary me-2">
+                                <i class="fas fa-print me-1"></i>Print
+                            </button>
+                        </div>
+                    </div>
+
+                    <form id="dischargeForm">
+                        <!-- Patient Information -->
+                        <div class="form-section">
+                            <h4 class="section-header">
+                                <i class="fas fa-user me-2"></i>Patient Information
+                            </h4>
+                            <div class="section-body">
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Patient ID <span class="required">*</span></label>
+                                        <input type="text" class="form-control" id="patientId" required>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Patient Name <span class="required">*</span></label>
+                                        <input type="text" class="form-control" id="patientName" required>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Date of Birth</label>
+                                        <input type="date" class="form-control" id="patientDob">
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Admission Date <span class="required">*</span></label>
+                                        <input type="date" class="form-control" id="admissionDate" required>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Discharge Date <span class="required">*</span></label>
+                                        <input type="datetime-local" class="form-control" id="dischargeDate" required>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Length of Stay</label>
+                                        <input type="text" class="form-control" id="lengthOfStay" readonly>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Discharge Details -->
+                        <div class="form-section">
+                            <h4 class="section-header">
+                                <i class="fas fa-hospital me-2"></i>Discharge Details
+                            </h4>
+                            <div class="section-body">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Discharge Disposition <span class="required">*</span></label>
+                                        <select class="form-select" id="dischargeDisposition" required>
+                                            <option value="">Select Disposition</option>
+                                            <option value="home">Home</option>
+                                            <option value="home-health">Home with Health Services</option>
+                                            <option value="nursing-facility">Skilled Nursing Facility</option>
+                                            <option value="rehab">Rehabilitation Facility</option>
+                                            <option value="assisted-living">Assisted Living</option>
+                                            <option value="hospice">Hospice Care</option>
+                                            <option value="transfer">Transfer to Another Hospital</option>
+                                            <option value="ama">Against Medical Advice</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Discharging Physician <span class="required">*</span></label>
+                                        <input type="text" class="form-control" id="dischargingPhysician" value="Dr. Admin" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Primary Diagnosis <span class="required">*</span></label>
+                                        <input type="text" class="form-control" id="primaryDiagnosis" required placeholder="ICD-10 Code and Description">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Discharge Status</label>
+                                        <select class="form-select" id="dischargeStatus">
+                                            <option value="improved">Improved</option>
+                                            <option value="stable">Stable</option>
+                                            <option value="unchanged">Unchanged</option>
+                                            <option value="worse">Worse</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Clinical Summary -->
+                        <div class="form-section">
+                            <h4 class="section-header">
+                                <i class="fas fa-notes-medical me-2"></i>Clinical Summary
+                            </h4>
+                            <div class="section-body">
+                                <div class="mb-3">
+                                    <label class="form-label">Chief Complaint/Reason for Admission <span class="required">*</span></label>
+                                    <textarea class="form-control" id="chiefComplaint" rows="3" required></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Hospital Course <span class="required">*</span></label>
+                                    <textarea class="form-control" id="hospitalCourse" rows="5" required placeholder="Describe the patient's hospital course, treatments received, and response to therapy"></textarea>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Secondary Diagnoses</label>
+                                        <textarea class="form-control" id="secondaryDiagnoses" rows="3" placeholder="List additional diagnoses with ICD-10 codes"></textarea>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Procedures Performed</label>
+                                        <textarea class="form-control" id="procedures" rows="3" placeholder="List procedures with CPT codes"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Discharge Medications -->
+                        <div class="form-section">
+                            <h4 class="section-header">
+                                <i class="fas fa-pills me-2"></i>Discharge Medications
+                            </h4>
+                            <div class="section-body">
+                                <div class="mb-3">
+                                    <label class="form-label">Medications at Discharge</label>
+                                    <textarea class="form-control" id="dischargeMedications" rows="5" placeholder="List all medications patient should continue at discharge with dosages and instructions"></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Medication Changes</label>
+                                    <textarea class="form-control" id="medicationChanges" rows="3" placeholder="Document any changes to patient's home medications"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Discharge Instructions -->
+                        <div class="form-section">
+                            <h4 class="section-header">
+                                <i class="fas fa-clipboard-list me-2"></i>Discharge Instructions
+                            </h4>
+                            <div class="section-body">
+                                <div class="mb-3">
+                                    <label class="form-label">Activity Level <span class="required">*</span></label>
+                                    <select class="form-select" id="activityLevel" required>
+                                        <option value="">Select Activity Level</option>
+                                        <option value="unrestricted">Unrestricted Activity</option>
+                                        <option value="light-activity">Light Activity Only</option>
+                                        <option value="bedrest">Bedrest</option>
+                                        <option value="no-lifting">No Heavy Lifting</option>
+                                        <option value="physical-therapy">Physical Therapy Required</option>
+                                        <option value="other">Other (specify in notes)</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Diet Instructions</label>
+                                    <select class="form-select" id="dietInstructions">
+                                        <option value="regular">Regular Diet</option>
+                                        <option value="diabetic">Diabetic Diet</option>
+                                        <option value="cardiac">Cardiac Diet</option>
+                                        <option value="low-sodium">Low Sodium</option>
+                                        <option value="soft">Soft Diet</option>
+                                        <option value="liquid">Clear/Full Liquids</option>
+                                        <option value="other">Other (specify in notes)</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Patient Education Provided</label>
+                                    <textarea class="form-control" id="patientEducation" rows="4" placeholder="Describe education provided to patient and family regarding condition, medications, and self-care"></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Warning Signs to Watch For</label>
+                                    <textarea class="form-control" id="warningSigns" rows="3" placeholder="List symptoms that should prompt immediate medical attention"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Follow-up Care -->
+                        <div class="form-section">
+                            <h4 class="section-header">
+                                <i class="fas fa-calendar-check me-2"></i>Follow-up Care
+                            </h4>
+                            <div class="section-body">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Follow-up with Primary Care</label>
+                                        <select class="form-select" id="primaryCareFollowup">
+                                            <option value="">Select Timeframe</option>
+                                            <option value="1-week">Within 1 week</option>
+                                            <option value="2-weeks">Within 2 weeks</option>
+                                            <option value="1-month">Within 1 month</option>
+                                            <option value="3-months">Within 3 months</option>
+                                            <option value="as-needed">As needed</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Specialist Follow-up Required</label>
+                                        <input type="text" class="form-control" id="specialistFollowup" placeholder="Specify specialist and timeframe">
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Additional Follow-up Instructions</label>
+                                    <textarea class="form-control" id="followupInstructions" rows="3" placeholder="Any additional follow-up care instructions"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Condition at Discharge -->
+                        <div class="form-section">
+                            <h4 class="section-header">
+                                <i class="fas fa-thermometer-half me-2"></i>Condition at Discharge
+                            </h4>
+                            <div class="section-body">
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Vital Signs at Discharge</label>
+                                        <textarea class="form-control" id="dischargeVitals" rows="4" placeholder="BP, HR, Temp, RR, O2 Sat"></textarea>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Mental Status</label>
+                                        <select class="form-select" id="mentalStatus">
+                                            <option value="alert-oriented">Alert and Oriented</option>
+                                            <option value="confused">Confused</option>
+                                            <option value="lethargic">Lethargic</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label class="form-label">Ambulation Status</label>
+                                        <select class="form-select" id="ambulationStatus">
+                                            <option value="independent">Independent</option>
+                                            <option value="assistance">Requires Assistance</option>
+                                            <option value="wheelchair">Wheelchair</option>
+                                            <option value="bedbound">Bedbound</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div class="d-flex justify-content-end gap-2">
+                            <button type="button" class="btn btn-outline-secondary">
+                                <i class="fas fa-times me-1"></i>Cancel
+                            </button>
+                            <button type="button" class="btn btn-outline-primary">
+                                <i class="fas fa-save me-1"></i>Save Draft
+                            </button>
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-check me-1"></i>Complete Discharge
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Check if user is logged in
+        if (!localStorage.getItem('isLoggedIn')) {
+            window.location.href = 'index.html';
+        }
+
+        // Set current user
+        const currentUser = localStorage.getItem('currentUser') || 'Dr. Admin';
+        document.getElementById('currentUser').textContent = currentUser;
+
+        // Set default discharge date to current time
+        document.getElementById('dischargeDate').value = new Date().toISOString().slice(0, 16);
+
+        // Calculate length of stay when dates change
+        function calculateLengthOfStay() {
+            const admissionDate = document.getElementById('admissionDate').value;
+            const dischargeDate = document.getElementById('dischargeDate').value;
+            
+            if (admissionDate && dischargeDate) {
+                const admission = new Date(admissionDate);
+                const discharge = new Date(dischargeDate);
+                const diffTime = Math.abs(discharge - admission);
+                const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+                const diffHours = Math.floor((diffTime % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                
+                document.getElementById('lengthOfStay').value = `${diffDays} days, ${diffHours} hours`;
+            }
+        }
+
+        // Add event listeners for date calculation
+        document.getElementById('admissionDate').addEventListener('change', calculateLengthOfStay);
+        document.getElementById('dischargeDate').addEventListener('change', calculateLengthOfStay);
+
+        // Form submission
+        document.getElementById('dischargeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const dischargeData = Object.fromEntries(formData);
+            
+            console.log('Discharge Form Data:', dischargeData);
+            
+            alert('Discharge summary completed successfully! (In a real system, this would be saved to the patient record)');
+        });
+
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

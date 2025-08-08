@@ -1,0 +1,148 @@
+{
+  "Section B - Hearing, Speech, and Vision": {
+    "B0200 Hearing": {
+      "type": "radio",
+      "options": {
+        "0": "Adequate – no difficulty in normal conversation, social interaction, listening to TV",
+        "1": "Minimal Difficulty – in some environments (e.g., soft speech, noisy settings)",
+        "2": "Moderate Difficulty – speaker must increase volume or speak distinctly",
+        "3": "Highly Impaired – absence of useful hearing",
+        "-": "Not assessed/no information"
+      }
+    },
+    "Hearing Condition": {
+      "type": "multi-checkbox",
+      "options": [
+        "No Problems Identified",
+        "Hard of Hearing? L",
+        "Hard of Hearing? R",
+        "Hearing Aid? L",
+        "Hearing Aid? R",
+        "Total Deafness? L",
+        "Total Deafness? R",
+        "Ringing of Ears? L",
+        "Ringing of Ears? R"
+      ]
+    },
+    "Hearing Condition - Other": {
+      "type": "text",
+      "notes": "Specify other hearing-related conditions if applicable"
+    },
+    "B1000 Vision": {
+      "type": "radio",
+      "options": {
+        "0": "Adequate – sees fine detail, e.g., regular print in newspapers",
+        "1": "Impaired – sees large print only",
+        "2": "Moderately impaired – limited vision; sees objects but not headlines",
+        "3": "Highly impaired – objects in question; follows movement",
+        "4": "Severely impaired – sees only light/colors/shapes",
+        "-": "Not assessed/no information"
+      }
+    },
+    "Vision Conditions": {
+      "type": "multi-checkbox",
+      "options": [
+        "Pupils PERRLA",
+        "Glasses",
+        "Blurred vision",
+        "Glaucoma",
+        "Blind",
+        "Cataracts",
+        "Other"
+      ],
+      "notes": "Select all visual issues relevant to patient's function"
+    },
+    "B1300 Health Literacy": {
+      "type": "radio",
+      "options": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Always",
+        "7": "Patient declines to respond",
+        "8": "Patient unable to respond"
+      },
+      "notes": "How often does patient need help reading or understanding health materials?"
+    },
+    "Mouth Condition": {
+      "type": "multi-checkbox",
+      "options": [
+        "WNL",
+        "Gum Problems",
+        "Difficulty swallowing",
+        "Chewing problems",
+        "Dentures"
+      ]
+    },
+    "Oral Mucosa Appearance": {
+      "type": "dropdown",
+      "options": [
+        "0 - Pink and moist (normal)",
+        "1 - Pale",
+        "2 - Red/inflamed",
+        "3 - Dry",
+        "4 - Ulcerated/lesions present",
+        "5 - Cyanotic",
+        "UK - Unable to assess"
+      ],
+      "notes": "Assessment of oral mucosa condition and appearance"
+    },
+    "Mouth Condition - Other": {
+      "type": "text"
+    },
+    "Learning": {
+      "type": "multi-checkbox",
+      "options": [
+        "Slow to respond",
+        "Altered Comprehension",
+        "Lacks knowledge of health care needs",
+        "Poor Retention",
+        "Illiterate"
+      ]
+    },
+    "Learning - Other": {
+      "type": "text"
+    },
+    "Nasal Condition": {
+      "type": "multi-checkbox",
+      "options": [
+        "No Problems Identified",
+        "Altered Smell",
+        "Congestion/Sinus Prob.",
+        "Nose Bleed"
+      ]
+    },
+    "Nasal Condition - Other": {
+      "type": "text"
+    },
+    "Pharyngeal Condition": {
+      "type": "multi-checkbox",
+      "options": [
+        "No Problems Identified",
+        "Sore Throat",
+        "Hoarseness",
+        "Lesions",
+        "Dysphagia"
+      ]
+    },
+    "Pharyngeal Condition - Other": {
+      "type": "text"
+    },
+    "ST Referral": {
+      "type": "checkbox",
+      "notes": "Check if referral to Speech Therapy is needed"
+    },
+    "Comments": {
+      "type": "text"
+    },
+    "Interventions": {
+      "type": "text",
+      "notes": "Document planned or provided interventions"
+    },
+    "Goals": {
+      "type": "text",
+      "notes": "Patient-specific communication or comprehension goals"
+    }
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "Section A - Administrative Information": {
+    "M0018 National Provider Identifier (NPI)": {
+      "type": "text",
+      "notes": "Required if the physician has signed the plan of care"
+    },
+    "M0010 CMS Certification Number": {
+      "type": "number",
+      "notes": "6-digit CMS-issued number for the HHA"
+    },
+    "M0014 Branch State": {
+      "type": "text",
+      "notes": "Two-letter abbreviation (e.g., FL)"
+    },
+    "M0016 Branch ID Number": {
+      "type": "text",
+      "notes": "Optional; may be 'N' if not assigned"
+    },
+    "M0020 Patient ID Number": {
+      "type": "text",
+      "notes": "Unique identifier assigned by the HHA"
+    },
+    "M0030 Start of Care Date": {
+      "type": "date",
+      "notes": "Date home health services began"
+    },
+    "Certification Period - From": {
+      "type": "date",
+      "notes": "Start date of certification period"
+    },
+    "Certification Period - To": {
+      "type": "date",
+      "notes": "End date of certification period"
+    },
+    "M0040 Patient Name": {
+      "type": "text",
+      "notes": "Include First, MI, Last, and Suffix if applicable"
+    },
+    "M0050 Patient State of Residence": {
+      "type": "text",
+      "notes": "Two-letter state abbreviation"
+    },
+    "M0060 Patient ZIP Code": {
+      "type": "number",
+      "notes": "5-digit ZIP Code"
+    },
+    "M0064 Patient’s Social Security Number": {
+      "type": "text",
+      "notes": "Use 'UK' if unknown or unavailable"
+    },
+    "M0063 Medicare Number, including Suffix": {
+      "type": "text",
+      "notes": "Mark 'NA' if not applicable"
+    },
+    "M0065 Medicaid Number": {
+      "type": "text",
+      "notes": "Mark 'NA' if not applicable"
+    },
+    "M0069 Gender": {
+      "type": "radio",
+      "options": ["1 - Male", "2 - Female"]
+    },
+    "M0066 Birth Date": {
+      "type": "date"
+    },
+    "Patient Identification Verified by": {
+      "type": "multi-checkbox",
+      "options": [
+        "Response to name",
+        "Caregiver/Family Identifies",
+        "Known to clinician",
+        "Address",
+        "Birthdate",
+        "Other"
+      ]
+    },
+    "Primary Emergency Contact": {
+      "type": "group",
+      "fields": ["First Name", "Last Name", "Phone", "Alternate Phone", "Relationship"]
+    },
+    "Secondary Emergency Contact": {
+      "type": "group",
+      "fields": ["First Name", "Last Name", "Phone", "Alternate Phone", "Relationship"]
+    },
+    "Physician": {
+      "type": "text",
+      "notes": "Name of primary physician"
+    },
+    "Physician Address/Phone/Fax": {
+      "type": "group",
+      "fields": ["Address", "Phone", "Fax"]
+    },
+    "Additional Physicians collaborating on the case": {
+      "type": "text"
+    },
+    "Secondary Physician Name": {
+      "type": "text"
+    },
+    "Secondary Physician Phone": {
+      "type": "text"
+    },
+    "Date Last Seen by MD": {
+      "type": "date"
+    },
+    "A1005 Ethnicity": {
+      "type": "multi-checkbox",
+      "options": [
+        "A - No, not of Hispanic, Latino/a, or Spanish origin",
+        "B - Yes, Mexican, Mexican American, Chicano/a",
+        "C - Yes, Puerto Rican",
+        "D - Yes, Cuban",
+        "E - Yes, Other Hispanic, Latino, or Spanish origin",
+        "X - Patient unable to respond",
+        "Y - Patient declines to respond"
+      ]
+    },
+    "A1010 Race": {
+      "type": "multi-checkbox",
+      "options": [
+        "A - White", "B - Black or African American", "C - American Indian or Alaska Native",
+        "D - Asian Indian", "E - Chinese", "F - Filipino", "G - Japanese", "H - Korean",
+        "I - Vietnamese", "J - Other Asian", "K - Native Hawaiian", "L - Guamanian or Chamorro",
+        "M - Samoan", "N - Other Pacific Islander", "X - Patient unable to respond",
+        "Y - Patient declines to respond", "Z - None of the above"
+      ]
+    },
+    "A1110A Language (Preferred Language)": {
+      "type": "text"
+    },
+    "A1110B Language (Interpreter Needed)": {
+      "type": "radio",
+      "options": ["0 - No", "1 - Yes", "9 - Unable to determine"]
+    },
+    "M0150 Current Payment Sources for Home Care": {
+      "type": "multi-checkbox",
+      "options": [
+        "0 - None; no charge for current services",
+        "1 - Medicare (traditional fee-for-service)",
+        "2 - Medicare (Advantage plan)",
+        "3 - Medicaid (traditional)",
+        "4 - Medicaid (HMO/managed care)",
+        "5 - Workers’ compensation",
+        "6 - Title programs (e.g., Title III, V, or XX)",
+        "7 - Other government (e.g., TriCare, VA)",
+        "8 - Private Insurance",
+        "9 - Private HMO/managed care",
+        "10 - Self-pay",
+        "11 - Other (specify)",
+        "UK - Unknown"
+      ]
+    }
+  }
+}
